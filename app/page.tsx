@@ -147,7 +147,7 @@ export default function Home() {
         <div className="mx-auto flex max-w-[1800px] flex-col gap-4 px-4 py-4 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <div className="inline-flex rounded-full border border-blue-400/30 bg-blue-400/10 px-3 py-1 text-xs font-semibold text-blue-100">Private flexible CV Maker</div>
-            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Ajay CV Studio</h1>
+            <h1 className="mt-3 text-2xl font-bold tracking-tight sm:text-3xl">Mein CV Studio</h1>
             <p className="mt-1 text-sm text-slate-300">Every contact item and section is editable, optional, and language-aware.</p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
