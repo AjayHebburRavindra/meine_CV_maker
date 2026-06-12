@@ -1,6 +1,7 @@
 "use client";
 
-import { ChangeEvent, useEffect, useMemo, useRef, useState } from "react";
+import type { ReactNode, ChangeEvent } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { defaultCv } from "@/lib/defaultCv";
 import type { ContactIconType, ContactItem, CvData, CustomSection, Education, Experience, Language, LocalizedText, SectionControl, SkillGroup } from "@/lib/cvTypes";
 import { labels, renderFullHtml, t } from "@/lib/renderCvHtml";
@@ -38,7 +39,6 @@ export default function Home() {
   const [data, setData] = useState<CvData>(defaultCv);
   const [tab, setTab] = useState<Tab>("profile");
   const [status, setStatus] = useState("Ready");
-  const [isExporting, setIsExporting] = useState(false);
   const fileRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
@@ -75,35 +75,7 @@ export default function Home() {
     target[language] = value;
   }
 
-  async function downloadPdf() {
-    setIsExporting(true);
-    setStatus("Generating PDF...");
-    try {
-      const response = await fetch("/api/pdf", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data, language })
-      });
-      if (!response.ok) {
-        const error = await response.json().catch(() => ({}));
-        throw new Error(error.fix || error.details || "PDF export failed");
-      }
-      const blob = await response.blob();
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `${data.personal.name.replace(/[^a-z0-9]+/gi, "-")}-${language}.pdf`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-      setStatus("PDF downloaded");
-    } catch (error) {
-      setStatus(error instanceof Error ? error.message : "PDF export failed");
-    } finally {
-      setIsExporting(false);
-    }
-  }
+  
 
   function openPrintView() {
     const popup = window.open("", "_blank", "noopener,noreferrer,width=900,height=1200");
@@ -180,7 +152,9 @@ export default function Home() {
           </div>
           <div className="flex flex-wrap items-center gap-2">
             <LanguageToggle language={language} setLanguage={setLanguage} />
-            <Button onClick={downloadPdf} disabled={isExporting} intent="primary">{isExporting ? "Generating..." : "Download PDF"}</Button>
+            <Button onClick={openPrintView} intent="primary">
+              Download PDF
+            </Button>
             <Button onClick={openPrintView}>Print / Save PDF</Button>
             <Button onClick={downloadHtml}>Download HTML</Button>
           </div>
@@ -266,7 +240,7 @@ function LanguageToggle({ language, setLanguage }: { language: Language; setLang
   );
 }
 
-function Button({ children, onClick, disabled, intent = "secondary" }: { children: React.ReactNode; onClick: () => void; disabled?: boolean; intent?: "primary" | "secondary" | "danger" }) {
+function Button({ children, onClick, disabled, intent = "secondary" }: { children: ReactNode; onClick: () => void; disabled?: boolean; intent?: "primary" | "secondary" | "danger" }) {
   const style = intent === "primary" ? "bg-blue-500 text-white hover:bg-blue-400" : intent === "danger" ? "bg-rose-500 text-white hover:bg-rose-400" : "bg-white/10 text-slate-100 hover:bg-white/15";
   return (
     <button onClick={onClick} disabled={disabled} className={`rounded-2xl px-4 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50 ${style}`}>
@@ -311,7 +285,7 @@ function ToggleField({ label, checked, onChange, help }: { label: string; checke
   );
 }
 
-function Panel({ title, children, actions }: { title: string; children: React.ReactNode; actions?: React.ReactNode }) {
+function Panel({ title, children, actions }: { title: string; children: ReactNode; actions?: ReactNode }) {
   return (
     <div className="mb-4 rounded-3xl border border-white/10 bg-slate-900/70 p-4">
       <div className="mb-4 flex items-center justify-between gap-3">
@@ -559,7 +533,7 @@ function SettingsEditor({ data, patchData, onReset, onExportJson, onImportClick 
   );
 }
 
-function EntryCard({ title, subtitle, children, onDelete, onClone, onUp, onDown }: { title: string; subtitle?: string; children: React.ReactNode; onDelete: () => void; onClone: () => void; onUp: () => void; onDown: () => void }) {
+function EntryCard({ title, subtitle, children, onDelete, onClone, onUp, onDown }: { title: string; subtitle?: string; children: ReactNode; onDelete: () => void; onClone: () => void; onUp: () => void; onDown: () => void }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="rounded-3xl border border-white/10 bg-slate-950/50 p-3">
@@ -580,7 +554,7 @@ function EntryCard({ title, subtitle, children, onDelete, onClone, onUp, onDown 
   );
 }
 
-function TinyButton({ children, onClick, danger = false }: { children: React.ReactNode; onClick: () => void; danger?: boolean }) {
+function TinyButton({ children, onClick, danger = false }: { children: ReactNode; onClick: () => void; danger?: boolean }) {
   return <button onClick={onClick} className={`rounded-xl px-2 py-1 text-xs font-bold ${danger ? "bg-rose-500/20 text-rose-100 hover:bg-rose-500/30" : "bg-white/10 text-slate-100 hover:bg-white/15"}`}>{children}</button>;
 }
 

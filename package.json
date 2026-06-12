@@ -1,5 +1,5 @@
 {
-  "name": "ajay-cv-saas-maker",
+  "name": "mein-cv-studio",
   "version": "1.0.0",
   "private": true,
   "description": "Private SaaS-style CV maker for English/German CVs with PDF export.",
@@ -7,8 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "next lint",
-    "pdf:install": "playwright install chromium"
+    "lint": "next lint"
   },
   "dependencies": {
     "@tailwindcss/postcss": "latest",
@@ -16,15 +15,13 @@
     "react": "latest",
     "react-dom": "latest",
     "tailwindcss": "latest",
-    "typescript": "latest",
-    "playwright": "latest"
+    "typescript": "latest"
   },
   "devDependencies": {
     "@types/node": "latest",
     "@types/react": "latest",
     "@types/react-dom": "latest",
     "eslint": "latest",
-    "eslint-config-next": "latest",
-    "@playwright/test": "latest"
+    "eslint-config-next": "latest"
   }
 }
